@@ -1,0 +1,67 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>มินิอินเวนทอรี · สินค้า</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="products">
+  <header class="topbar">
+    <div class="brand">มินิอินเวนทอรี</div>
+    <nav class="nav">
+      <a href="index.html">ภาพรวม</a>
+      <a href="products.html" class="active">สินค้า</a>
+      <a href="stock.html">สต็อก</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>เพิ่ม / แก้ไขสินค้า</h2>
+      <form id="form" class="grid grid-2">
+        <div class="field"><label>ชื่อสินค้า *</label><input id="name" required placeholder="เช่น ดินสอ"/></div>
+        <div class="field"><label>รหัสสินค้า (SKU) *</label><input id="sku" required placeholder="เช่น PNC-001"/></div>
+        <div class="field"><label>จำนวน *</label><input id="qty" inputmode="numeric" required/></div>
+        <div class="field"><label>ราคา</label><input id="price" inputmode="decimal" placeholder="0.00"/></div>
+        <div class="field"><label>หมวดหมู่</label><input id="category" placeholder="เช่น เครื่องเขียน"/></div>
+        <div class="field"><label>เกณฑ์แจ้งเตือน (เตือนเมื่อ ≤)</label><input id="threshold" inputmode="numeric" placeholder="5"/></div>
+        <div class="actions">
+          <button class="btn primary" type="submit">บันทึก</button>
+          <button class="btn" type="button" id="btn-reset">ล้างฟอร์ม</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" class="search" placeholder="ค้นหา: ชื่อ / SKU / หมวดหมู่"/>
+        <div class="select">
+          <label for="sort">เรียง:</label>
+          <select id="sort">
+            <option value="name">ชื่อ</option>
+            <option value="sku">SKU</option>
+            <option value="qty">จำนวน</option>
+            <option value="price">ราคา</option>
+          </select>
+        </div>
+        <button class="btn" id="btn-export">ส่งออก JSON</button>
+        <label class="btn outline file">นำเข้า JSON <input id="file-import" type="file" accept="application/json" hidden/></label>
+        <button class="btn danger" id="btn-clear">ลบทั้งหมด</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tbl">
+          <thead><tr><th>ชื่อ</th><th>SKU</th><th>จำนวน</th><th>ราคา</th><th class="txt-right">จัดการ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="muted" id="empty" hidden>ยังไม่มีสินค้า…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">ข้อมูลเก็บในอุปกรณ์ของคุณ (localStorage) ไม่ต้องมีเซิร์ฟเวอร์</footer>
+  <script src="app.js"></script>
+</body>
+</html>

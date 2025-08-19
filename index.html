@@ -1,0 +1,51 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>มินิอินเวนทอรี · ภาพรวม</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <div class="brand">มินิอินเวนทอรี</div>
+    <nav class="nav">
+      <a href="index.html" class="active">ภาพรวม</a>
+      <a href="products.html">สินค้า</a>
+      <a href="stock.html">สต็อก</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card stats">
+      <h2>ภาพรวม</h2>
+      <div class="grid grid-3">
+        <div class="stat"><div class="stat-label">จำนวนสินค้า</div><div class="stat-value" id="stat-products">0</div></div>
+        <div class="stat"><div class="stat-label">จำนวนรวม</div><div class="stat-value" id="stat-totalqty">0</div></div>
+        <div class="stat"><div class="stat-label">ใกล้หมด (≤ เกณฑ์)</div><div class="stat-value warn" id="stat-low">0</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>รายการล่าสุด</h3>
+      <div class="table-wrap">
+        <table id="tbl-recent">
+          <thead><tr><th>ชื่อ</th><th>SKU</th><th>จำนวน</th><th>ราคา</th><th>รวม</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="tip muted">ทิป: เพิ่มสินค้าในหน้า <b>สินค้า</b> แล้วตรวจรายการใกล้หมดที่หน้า <b>สต็อก</b></p>
+    </section>
+
+    <section class="card">
+      <h3>สต็อกตามหมวดหมู่</h3>
+      <canvas id="chart" width="900" height="260" aria-label="Stock chart"></canvas>
+      <p class="muted">เรนเดอร์กราฟโดยไม่ใช้ไลบรารีภายนอก</p>
+    </section>
+  </main>
+
+  <footer class="footer">ข้อมูลเก็บในอุปกรณ์ของคุณ (localStorage) ไม่ต้องมีเซิร์ฟเวอร์</footer>
+  <script src="app.js"></script>
+</body>
+</html>
